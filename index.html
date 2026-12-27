@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Plastic Peloton</title>
+<meta name="claude:search" content="Plastic Peloton is a 3D turn-based tactics game with classic plastic toy soldiers fighting in a child's bedroom. The player commands eight soldiers with different roles, moving, shooting, defending and using special actions on a play rug, a desk or a dark bedroom floor. Play against the computer or against a friend on the same screen. Like a small XCOM with green army men, in Dutch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="view" aria-label="Het slagveld"></canvas>
+<div id="tags"></div>
+
+<div id="load"><div><h1>Plastic Peloton</h1><p id="loadmsg">De speelgoeddoos gaat open…</p><div id="bar"><i></i></div></div></div>
+
+<main id="menu" hidden>
+  <h1>Plastic<br>Peloton</h1>
+  <p class="lead">Twee legers speelgoedsoldaatjes, één kinderkamer.</p>
+  <div class="row"><h2>Tegenstander</h2><div class="seg" data-opt="mode"><button data-v="cpu">Computer</button><button data-v="duo">Samen, om de beurt</button></div></div>
+  <div class="row" id="levels"><h2>Niveau</h2><div class="seg" data-opt="level"><button data-v="makkelijk">Makkelijk</button><button data-v="normaal">Normaal</button><button data-v="moeilijk">Moeilijk</button></div></div>
+  <div class="row"><h2>Slagveld</h2><div class="seg" data-opt="map"></div><p id="mtext"></p></div>
+  <div class="row two"><div><h2 id="l0">Jouw leger</h2><div class="sw" data-opt="c0"></div></div><div><h2 id="l1">De vijand</h2><div class="sw" data-opt="c1"></div></div></div>
+  <div class="cta"><button id="start">Ten aanval!</button><button id="resume" class="plain">Verder spelen</button><button id="mhelp" class="plain">Speluitleg</button></div>
+</main>
+
+<div id="hud" hidden>
+  <header><div id="score"><b id="n0"></b><div><strong id="who"></strong><span id="round"></span></div><b id="n1"></b></div>
+    <nav><button id="bcam" data-i="cam" aria-label="Camera terugzetten" title="Camera terugzetten (C)"></button><button id="bfast" data-i="fast" aria-label="Snelle animaties" title="Snelle animaties"></button><button id="bqual" title="Beeldkwaliteit" aria-label="Beeldkwaliteit wijzigen"></button><button id="bsound" title="Geluid"></button><button id="bhelp" data-i="help" aria-label="Speluitleg" title="Speluitleg"></button><button id="bmenu" data-i="menu" aria-label="Naar het menu" title="Naar het menu"></button></nav></header>
+  <footer>
+    <section id="panel" hidden><div class="info"><h3 id="pname"></h3><div id="pstat"></div><p id="ptext"></p></div><div id="shot" hidden></div><div id="acts"></div></section>
+    <div class="tray"><div id="squad"></div><button id="end">Beurt klaar</button></div>
+  </footer>
+</div>
+<div id="banner" aria-live="polite"></div><div id="toast" role="status"></div><div id="tip" hidden></div>
+
+<div id="swap" class="modal" hidden><div class="card"><h2></h2><p>Geef het scherm door en tik op de knop als je er klaar voor bent.</p><button class="big">Ik ben er klaar voor</button></div></div>
+<div id="over" class="modal low" hidden><div class="card"><h2></h2><p></p><div id="stats"></div><button id="again" class="big">Nog een potje</button><button id="tomenu" class="plain">Naar het menu</button></div></div>
+<div id="help" class="modal" hidden><div class="card wide"><button class="close" aria-label="Sluiten">×</button><h2>Zo speel je</h2>
+  <p><b>Doel:</b> leg alle soldaatjes van het andere leger om. Elk soldaatje mag per beurt één keer lopen en één keer handelen, in de volgorde die jij wilt.</p>
+  <ul><li><b>Lopen:</b> kies een soldaatje en tik op een blauw vak.</li><li><b>Aanvallen:</b> tik op een vijand met een rood vizier. Je ziet de raakkans; tik nog eens om te schieten.</li><li><b>Verdedigen:</b> zandzakken neerzetten. Je bent moeilijker te raken en krijgt halve schade tot je volgende beurt.</li><li><b>Op wacht:</b> je schiet automatisch op de eerste vijand die in je zicht beweegt.</li><li><b>Dekking:</b> een voorwerp tussen jou en de schutter scheelt 20% of 40% raakkans. Hoog staan levert 15% op.</li></ul>
+  <h3>De rollen</h3><div id="roles"></div>
+  <p class="keys"><b>Camera:</b> sleep om te draaien, scroll of knijp om te zoomen, rechts slepen of met twee vingers om te schuiven. <b>Toetsen:</b> 1 tot 4 voor acties, Tab voor het volgende soldaatje, Z voor een stap terug, E om je beurt te beëindigen.</p><button class="big close2 close">Aan de slag</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+import * as R from '/root/game/js/rules.js';import {act,queue} from '/root/game/js/ai.js';import {MAPS,W,H,ROLES,buildMap} from '/root/game/js/data.js';
+const N=+process.argv[2]||20;let G=0,seed=1;const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32};
+for(const m in MAPS){const s=R.newGame({map:m,level:'normaal'});let o='';for(let y=0;y<H;y++){for(let x=0;x<W;x++){const c=R.at(s,x,y),u=R.unitAt(s,x,y);o+=u?(u.team?'E':'A'):c.ob>1.2?'#':c.ob>=.75?'O':c.ob?'o':c.h?String(Math.round(c.h*10/4)):'.'}o+='\n'}console.log(m+'\n'+o);
+const u={...s.units[0]};}
+const inv=s=>{const pos=new Set();for(const u of s.units)if(!u.dead){if(u.hp<=0||u.hp>ROLES[u.role].hp)throw Error('hp');const k=u.x+','+u.y;if(pos.has(k))throw Error('stack '+k);if(R.at(s,u.x,u.y).ob)throw Error('in wall');pos.add(k)}};
+const run=async(map,lv0,lv1)=>{const s=R.newGame({map,level:lv0,first:G++%2},rng);const use={};while(s.winner===null&&s.round<60){s.opts.level=s.turn?lv1:lv0;for(const id of queue(s,s.turn)){await act(s,id,async ev=>{for(const e of ev)use[e.e]=(use[e.e]||0)+1;inv(s)});if(s.winner!==null)break}
+if(s.winner===null){const j=R.serialize(s);const c=R.restore(j,rng);if(R.serialize(c)!==j)throw Error('ser');R.endTurn(s);inv(s)}}return[s,use]};
+for(const m in MAPS)for(const[a,b]of[['normaal','normaal'],['moeilijk','makkelijk'],['moeilijk','normaal']]){let w=[0,0,0],r=0,t=Date.now(),U={};for(let i=0;i<N;i++){const[s,u]=await run(m,a,b);w[s.winner??2]++;r+=s.round;for(const k in u)U[k]=(U[k]||0)+u[k]/N}console.log(m,a,b,'wins',w.join('/'),'rounds',(r/N).toFixed(1),'ms/game',((Date.now()-t)/N).toFixed(0),a==b?JSON.stringify(U,(k,v)=>typeof v=='number'?+v.toFixed(1):v):'')}
